@@ -12,13 +12,26 @@
   --ink:#1c2822; --muted:#5f6f67; --paper:#eef2ef; --card:#ffffff; --line:#d9e1dc;
   --green:#0f4c3a; --green2:#1f7a5c; --gold:#f2a900; --coral:#d9482b; --soft:#e3efe8;
   --radius:16px;
+  --white:#ffffff; --head:#0f4c3a; --accent:#0f4c3a;
+  --adv-gold:#fffaf0; --adv-red:#fdf1ee; --adv-green:#f0f8f3;
+  --notice-bg:#fff6dc; --notice-line:#f0d78a; --tag-hi:#fbe3dc;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --ink:#e6efe9; --muted:#9fb1a8; --paper:#0e1512; --card:#16201b; --line:#2a3a32;
+  --green:#1f7a5c; --green2:#4cc597; --coral:#ff7a5c; --soft:#22332b;
+  --white:#1b2721; --head:#14281f; --accent:#5fd0a5;
+  --adv-gold:#2b2614; --adv-red:#33201b; --adv-green:#15281f;
+  --notice-bg:#2e2812; --notice-line:#5c4f1c; --tag-hi:#4a2519;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-header{background:var(--green);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 16px}
+header{background:var(--head);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 16px}
 header h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.01em}
 header p{margin:2px 0 0;font-size:12.5px;opacity:.8}
+#themeBtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 main{max-width:640px;margin:0 auto;padding:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 10px;font-size:16px;font-weight:700}
@@ -28,7 +41,7 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .between{justify-content:space-between}
 .grow{flex:1}
 .month-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.month-bar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;font-weight:700;color:var(--green)}
+.month-bar button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--white);font-size:18px;font-weight:700;color:var(--accent)}
 .month-bar .m{font-size:18px;font-weight:800}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
 .stat{background:var(--paper);border-radius:12px;padding:10px}
@@ -41,11 +54,11 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--muted)}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
 label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
-input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white);font:inherit;color:var(--ink)}
 input:focus,select:focus,button:focus-visible{outline:2px solid var(--green2);outline-offset:1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:700;margin-top:14px}
-.btn.alt{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn.alt{background:var(--white);color:var(--accent);border:1px solid var(--accent)}
 .btn.small{width:auto;padding:8px 14px;margin:0;font-size:13px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:12px;padding:4px;margin-bottom:4px}
 .seg button{border:0;background:transparent;padding:10px;border-radius:9px;font:inherit;font-weight:700;color:var(--muted)}
@@ -62,21 +75,21 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--green2);ou
 .cat{padding:10px 0;border-bottom:1px solid var(--line)}
 .cat:last-child{border-bottom:0}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px}
-.tag.hi{background:#fbe3dc;color:var(--coral)} .tag.ok{background:var(--soft);color:var(--green2)}
-.notice{background:#fff6dc;border:1px solid #f0d78a;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
-.advice{border-left:4px solid var(--gold);background:#fffaf0;padding:10px 12px;border-radius:0 12px 12px 0;margin:8px 0;font-size:14px}
-.advice.red{border-color:var(--coral);background:#fdf1ee}
-.advice.green{border-color:var(--green2);background:#f0f8f3}
+.tag.hi{background:var(--tag-hi);color:var(--coral)} .tag.ok{background:var(--soft);color:var(--green2)}
+.notice{background:var(--notice-bg);border:1px solid var(--notice-line);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.advice{border-left:4px solid var(--gold);background:var(--adv-gold);padding:10px 12px;border-radius:0 12px 12px 0;margin:8px 0;font-size:14px}
+.advice.red{border-color:var(--coral);background:var(--adv-red)}
+.advice.green{border-color:var(--green2);background:var(--adv-green)}
 .alloc{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .alloc:last-child{border-bottom:0}
 .alloc .n{font-weight:700}
 .alloc .amt{font-weight:800;white-space:nowrap;text-align:right}
 .empty{text-align:center;color:var(--muted);padding:22px 8px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav button{border:0;background:transparent;padding:10px 4px 9px;font:inherit;font-size:11.5px;font-weight:700;color:var(--muted)}
 nav button b{display:block;font-size:19px;line-height:1.2}
-nav button.on{color:var(--green)}
-.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+nav button.on{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.show{opacity:1}
 .disc{font-size:11.5px;color:var(--muted);margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -84,14 +97,37 @@ nav button.on{color:var(--green)}
 </head>
 <body>
 <header>
-  <h1>Monthly Budget & Savings Tracker</h1>
-  <p>Track every rupee. Review at month end. Start saving.</p>
+  <div>
+    <h1>Monthly Budget & Savings Tracker</h1>
+    <p>Track every rupee. Review at month end. Start saving.</p>
+  </div>
+  <button id="themeBtn" onclick="toggleTheme()" aria-label="Switch colour theme"></button>
 </header>
 <main id="app"></main>
 <nav id="nav"></nav>
 <div class="toast" id="toast"></div>
 
 <script>
+/* ---------- Theme ---------- */
+const THEME_KEY='budget-theme';
+function currentTheme(){
+  let t=null; try{ t=localStorage.getItem(THEME_KEY); }catch(e){}
+  if(t==='dark'||t==='light') return t;
+  return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const b=document.getElementById('themeBtn');
+  if(b){ b.textContent = t==='dark'?'☀️':'🌙'; b.title = t==='dark'?'Switch to light theme':'Switch to dark theme'; }
+  const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', t==='dark'?'#14281f':'#0f4c3a');
+}
+function toggleTheme(){
+  const t=currentTheme()==='dark'?'light':'dark';
+  try{ localStorage.setItem(THEME_KEY,t); }catch(e){}
+  applyTheme(t);
+}
+document.documentElement.setAttribute('data-theme',currentTheme());
+
 /* ---------- Config ---------- */
 const CATS = [
   {id:'rent',   name:'Rent & Housing',        type:'need', bench:30, color:'#0f4c3a', tip:'Housing is your biggest fixed cost. Check if you can share accommodation, renegotiate rent, or cut maintenance/electricity use.'},
@@ -433,6 +469,7 @@ function resetAll(){
   S={months:{},risk:'mid',emergency:0}; save(); render(); toast('All data deleted');
 }
 
+applyTheme(currentTheme());
 render();
 </script>
 </body>
